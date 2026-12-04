@@ -864,10 +864,18 @@
       document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
 
       /* ============ Генератор открыток ============ */
+      /* 10 пожеланий: 3 тёплых + 7 с юмором — каждая открытка получает случайное */
       var endings = [
         'Пусть он принесёт уют, тепло и исполнение самых заветных желаний!',
         'Пусть он будет мягким и добрым, как овечья шубка, и подарит море улыбок!',
-        'Пусть он принесёт здоровье, счастье и маленькие чудеса каждый день!'
+        'Пусть он принесёт здоровье, счастье и маленькие чудеса каждый день!',
+        'Пусть Wi-Fi ловит везде, понедельники будут короткими, а зарплата — длинной! 😄',
+        'Желаю, чтобы будильник звонил только по приятным поводам, а кофе варился сам!',
+        'Пусть дедлайны тебя уважают, начальство хвалит, а диван терпеливо ждёт после трудовых подвигов!',
+        'Пусть счастья будет столько, что придётся купить второй холодильник — специально для улыбок!',
+        'Пусть в новом году всё падает, только как снег: мягко, красиво и прямо к твоим ногам!',
+        'Пусть все «хотелки» станут «сделалки», а «надо бы» превратится в «уже готово»!',
+        'Пусть год будет как оливье: всего в меру, но так вкусно, что невозможно оторваться! 🥗'
       ];
       var nameInput = document.getElementById('friendName');
       var makeBtn = document.getElementById('makeCard');
@@ -884,10 +892,15 @@
         toastT = setTimeout(function(){ toastEl.classList.remove('show'); },2200);
       }
 
+      /* «Дорогая» для имён на -а/-я (Таня, Маша), «Дорогой» для остальных */
+      function addressWord(name){
+        return /[аяю]$/i.test(name) ? 'Дорогая' : 'Дорогой';
+      }
+
       makeBtn.addEventListener('click', function(){
         var name = nameInput.value.trim() || 'друг';
         var ending = endings[Math.floor(Math.random()*endings.length)];
-        gText.textContent = 'Дорогой ' + name + ', с Новым годом! ' + ending;
+        gText.textContent = addressWord(name) + ' ' + name + ', с Новым годом! ' + ending;
         gCard.hidden = false;
         gCard.classList.remove('pop'); void gCard.offsetWidth; gCard.classList.add('pop');
         shareRow.hidden = false;
