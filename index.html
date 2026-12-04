@@ -77,8 +77,13 @@
     .hero-art{width:min(92vw,680px);height:auto;will-change:transform;filter:drop-shadow(0 0 30px rgba(255,209,102,.15))}
     .scroll-hint{margin-top:8px;color:#8FA3C7;font-size:14px}
 
-    /* ============ 2. Flip-таймер ============ */
-    .countdown{background:#0C152B}
+    /* ============ 2. Flip-таймер (фон — свечение + циферблат «без пяти полночь») ============ */
+    .countdown{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 50% at 28% 12%,rgba(127,227,193,.11),transparent 60%),radial-gradient(ellipse 55% 45% at 74% 88%,rgba(167,139,250,.11),transparent 60%),#0C152B}
+    .countdown-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.32}
+    .clock-bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(700px,125vw);z-index:0;pointer-events:none;animation:face-pulse 7s ease-in-out infinite;will-change:opacity}
+    .clock-bg svg{width:100%;height:auto;display:block}
+    @keyframes face-pulse{0%,100%{opacity:.7}50%{opacity:.95}}
+    .countdown>.sec-head,.countdown>.clock,.countdown>.ms-row,.countdown>.cd-note{position:relative;z-index:2}
     .clock{display:flex;gap:18px 8px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
     .clock-group{display:flex;flex-direction:column;align-items:center;gap:10px}
     .digits{display:flex;gap:6px}
@@ -175,9 +180,10 @@
       .colon{font-size:30px;line-height:62px}
       .ball{width:30px;height:30px}
       .clock{gap:16px 5px}
+      .clock-bg{width:150vw}
     }
     @media (prefers-reduced-motion:reduce){
-      #snow span,.bulb,.ball,.colon,#stars span{animation:none!important}
+      #snow span,.bulb,.ball,.colon,#stars span,.clock-bg{animation:none!important}
       html{scroll-behavior:auto}
       [data-reveal]{transition:none;opacity:1;transform:none}
     }
@@ -349,6 +355,35 @@
 
     <!-- ============ 2. Flip-таймер ============ -->
     <section class="panel countdown" id="countdown">
+      <img class="countdown-photo" src="%D0%A7%D0%B0%D1%81%D1%8B.jpeg" alt="" onerror="this.remove()">
+      <div class="clock-bg" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <defs>
+            <radialGradient id="faceGlow">
+              <stop offset="0%" stop-color="#FFD166" stop-opacity=".14"/>
+              <stop offset="65%" stop-color="#FFD166" stop-opacity=".05"/>
+              <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="292" fill="url(#faceGlow)"/>
+          <circle cx="300" cy="300" r="264" fill="none" stroke="#FFD166" stroke-width="3" opacity=".3"/>
+          <circle cx="300" cy="300" r="248" fill="none" stroke="#FFD166" stroke-width="1.5" opacity=".14"/>
+          <g id="clockTicks"></g>
+          <g fill="#FFD166" opacity=".5" font-family="Comfortaa, cursive" font-size="42" font-weight="700" text-anchor="middle">
+            <text x="300" y="136">XII</text>
+            <text x="482" y="315">III</text>
+            <text x="300" y="492">VI</text>
+            <text x="118" y="315">IX</text>
+          </g>
+          <g stroke-linecap="round">
+            <line x1="300" y1="300" x2="225" y2="170" stroke="#FFE9A8" stroke-width="7" opacity=".6"/>
+            <line x1="300" y1="300" x2="296" y2="200" stroke="#FFE9A8" stroke-width="11" opacity=".72"/>
+            <line x1="300" y1="300" x2="153" y2="215" stroke="#FF9EC4" stroke-width="3" opacity=".65"/>
+          </g>
+          <circle cx="300" cy="300" r="13" fill="#FFD166" opacity=".8"/>
+          <circle cx="300" cy="300" r="5" fill="#FFF6D8"/>
+        </svg>
+      </div>
       <div class="sec-head" data-reveal>
         <span class="eyebrow">Обратный отсчёт</span>
         <h2>До Нового 2027 года осталось</h2>
@@ -569,6 +604,22 @@
           html += '<span style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*72).toFixed(2)+'%;width:'+s+'px;height:'+s+'px;background:'+c+';--d:'+d+'s;--dl:'+dl+'s"></span>';
         }
         layer.innerHTML = html;
+      })();
+
+      /* ============ Циферблат «без пяти полночь» ============ */
+      (function buildClockFace(){
+        var g = document.getElementById('clockTicks');
+        if(!g) return;
+        var html = '';
+        for(var i=0;i<60;i++){
+          var a = i*6*Math.PI/180;
+          var major = i%5===0;
+          var r1 = major?218:226, r2 = major?248:244;
+          var x1 = 300 + r1*Math.sin(a), y1 = 300 - r1*Math.cos(a);
+          var x2 = 300 + r2*Math.sin(a), y2 = 300 - r2*Math.cos(a);
+          html += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#FFD166" stroke-width="'+(major?3:1.5)+'" stroke-linecap="round" opacity="'+(major?.5:.26)+'"/>';
+        }
+        g.innerHTML = html;
       })();
 
       /* ============ Гирлянда ============ */
