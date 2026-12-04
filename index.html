@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>С Новым 2027 годом! ✨ Пусть сбудется всё хорошее</title>
-  <meta name="description" content="Интерактивная новогодняя открытка: волшебная ночь, падающий снег, гирлянда, таймер до 2027 года, Дед Мороз под ёлкой, ёлка желаний, овечка-символ года и генератор поздравлений.">
+  <meta name="description" content="Интерактивная новогодняя открытка: волшебная ночь, северное сияние, падающий снег, гирлянда, таймер до 2027 года, Дед Мороз под ёлкой, ёлка желаний, овечка-символ года и генератор поздравлений.">
   <meta name="theme-color" content="#0B1226">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
     /* ============ Секции ============ */
     .panel{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 20px 70px;text-align:center}
     .sec-head{max-width:640px;margin-bottom:36px}
-    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#7E93C4;margin-bottom:10px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A6BCDE;margin-bottom:10px}
     h1,h2{font-family:'Comfortaa','Nunito',cursive;line-height:1.2}
     h2{font-size:clamp(26px,4.5vw,40px);color:var(--ink)}
     .sec-sub{color:var(--ink-soft);font-size:17px}
@@ -66,16 +66,16 @@
     /* ============ 1. Hero — новогодняя ночь ============ */
     .hero{min-height:100vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#070D1F 0%,#0F1B3C 100%)}
     .night-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-    .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,13,31,.5) 0%,rgba(7,13,31,.2) 45%,rgba(9,16,34,.85) 100%)}
+    .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,13,31,.45) 0%,rgba(7,13,31,.25) 45%,rgba(9,16,34,.85) 100%)}
     #stars{position:absolute;inset:0;z-index:1;overflow:hidden}
     #stars span{position:absolute;border-radius:50%;background:#FFFFFF;animation:twinkle var(--d,3s) ease-in-out var(--dl,0s) infinite alternate;will-change:opacity,transform}
     @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.75)}50%{opacity:1;transform:scale(1.2)}}
     .hero-inner{position:relative;z-index:2;max-width:880px;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
     .hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#CFE0F2;background:rgba(10,18,38,.55);border:1px solid rgba(255,255,255,.18);padding:8px 18px;border-radius:999px;margin-bottom:22px;backdrop-filter:blur(4px)}
     .hero h1{font-size:clamp(36px,7vw,64px);font-weight:700;color:#FFFFFF;text-shadow:0 0 26px rgba(255,209,102,.55),0 0 70px rgba(127,179,245,.4),0 3px 14px rgba(0,0,0,.45)}
-    .hero-sub{font-size:clamp(17px,2.6vw,22px);color:#B9C7E2;font-family:'Comfortaa',cursive;margin:14px 0 30px}
-    .hero-art{width:min(92vw,680px);height:auto;will-change:transform;filter:drop-shadow(0 0 30px rgba(255,209,102,.12))}
-    .scroll-hint{margin-top:8px;color:#7186AC;font-size:14px}
+    .hero-sub{font-size:clamp(17px,2.6vw,22px);color:#C9D6EC;font-family:'Comfortaa',cursive;margin:14px 0 30px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+    .hero-art{width:min(92vw,680px);height:auto;will-change:transform;filter:drop-shadow(0 0 30px rgba(255,209,102,.15))}
+    .scroll-hint{margin-top:8px;color:#8FA3C7;font-size:14px}
 
     /* ============ 2. Flip-таймер ============ */
     .countdown{background:#0C152B}
@@ -105,7 +105,8 @@
     .ms-row{margin-top:22px;font-size:15px;font-weight:800;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:1px}
     .cd-note{margin-top:14px;font-family:'Comfortaa',cursive;color:#8FA6CC}
 
-    /* ============ 3. Ёлка желаний ============ */\n    .tree-sec{background:#0A1329}
+    /* ============ 3. Ёлка желаний (фон — заснеженный лес) ============ */
+    .tree-sec{background:linear-gradient(rgba(10,19,41,.87),rgba(10,19,41,.87)),url('%D0%95%D0%BB%D0%AB.jpeg') center/cover no-repeat}
     .tree-wrap{position:relative;width:min(400px,86vw);aspect-ratio:260/320;margin:0 auto}
     .tree-wrap>svg{width:100%;height:100%;display:block}
     .ball{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;border-radius:50%;border:none;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--c) 55%,rgba(0,0,0,.35) 130%);box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 18px -4px var(--c),inset -3px -5px 8px rgba(0,0,0,.15),inset 3px 4px 8px rgba(255,255,255,.5);cursor:pointer;animation:ball-float 3.6s ease-in-out infinite;padding:0;z-index:2}
@@ -118,12 +119,12 @@
     .wish-card.pop{animation:card-pop .45s cubic-bezier(.3,.7,.3,1.25)}
     @keyframes card-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
     .all-done{margin-top:16px;display:inline-block;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#5C4306;font-weight:800;padding:10px 22px;border-radius:999px;box-shadow:0 8px 20px rgba(245,184,65,.35)}
-    .tree-hint{margin-top:14px;color:#7E93C4;font-size:15px}
+    .tree-hint{margin-top:14px;color:#9DB2D6;font-size:15px}
 
-    /* ============ 4. Овечка ============ */
-    .sheep-sec{background:linear-gradient(180deg,#131A3C,#191539)}
+    /* ============ 4. Овечка (фон — иллюстрация с овечкой) ============ */
+    .sheep-sec{background:linear-gradient(rgba(19,26,60,.86),rgba(25,21,57,.9)),url('%D0%9E%D0%B2%D0%B5%D1%87%D0%BA%D0%B0.jpeg') center/cover no-repeat}
     .sheep-wrap{width:min(380px,84vw)}
-    .sheep-wrap svg{width:100%;height:auto;display:block;cursor:pointer;filter:drop-shadow(0 0 26px rgba(255,209,102,.1))}
+    .sheep-wrap svg{width:100%;height:auto;display:block;cursor:pointer;filter:drop-shadow(0 0 26px rgba(255,209,102,.15))}
     #sheepBox .hoof{transform-box:fill-box;transform-origin:60% 12%}
     #sheepBox.waving .hoof{animation:wave .55s ease-in-out 3}
     @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
@@ -131,7 +132,7 @@
     #sheepBox.winking .eyelid{transform:scaleY(1)}
     #sheepBox .blush{opacity:.4;transition:opacity .35s}
     #sheepBox.blushing .blush{opacity:.95}
-    .pet-hint{margin-top:16px;color:#D98CB0;font-size:15px;font-weight:700}
+    .pet-hint{margin-top:16px;color:#E5A8C4;font-size:15px;font-weight:700}
     .heart{position:fixed;font-size:26px;z-index:65;pointer-events:none}
 
     /* ============ 5. Снеговик ============ */
@@ -143,8 +144,8 @@
     .sm-part.on{opacity:1;transform:none}
     .snowman-caption{margin-top:18px;font-family:'Comfortaa',cursive;color:#8FA6CC;font-size:16px;min-height:24px}
 
-    /* ============ 6. Генератор открыток ============ */
-    .cardgen{background:linear-gradient(180deg,#0D1630,#0A1124)}
+    /* ============ 6. Генератор открыток (фон — зимние домики) ============ */
+    .cardgen{background:linear-gradient(rgba(13,22,48,.86),rgba(10,17,36,.92)),url('%D0%94%D0%BE%D0%BC%D0%B8%D0%BA%D0%B8.jpeg') center/cover no-repeat}
     .card-form{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(520px,92vw)}
     .card-form input{width:100%;padding:15px 22px;border:2px solid #2C3E6B;border-radius:999px;font-size:17px;color:var(--ink);outline:none;background:rgba(10,18,38,.8);transition:border-color .2s,box-shadow .2s;text-align:center}
     .card-form input::placeholder{color:#6E85B0}
@@ -310,9 +311,9 @@
 
   <main>
 
-    <!-- ============ 1. Hero — новогодняя ночь ============ -->
+    <!-- ============ 1. Hero — новогодняя ночь с северным сиянием ============ -->
     <section class="panel hero" id="hero">
-      <img class="night-photo" src="assets/ny/hero.jpg" alt="" onerror="this.remove()">
+      <img class="night-photo" src="%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5.jpeg" alt="" onerror="this.remove()">
       <div class="hero-shade" aria-hidden="true"></div>
       <div id="stars" aria-hidden="true"></div>
       <div class="hero-inner" id="heroInner">
@@ -504,7 +505,7 @@
             </g>
           </svg>
         </div>
-        <p class="snowman-caption" id="smCaption"> На компьютере Крути колесико вниз, на мобильном - свайп вверх — соберём снеговика вместе! ⛄</p>
+        <p class="snowman-caption" id="smCaption">Крути вниз — соберём снеговика вместе! ⛄</p>
       </div>
     </section>
 
@@ -531,7 +532,7 @@
   </main>
 
   <footer>
-    Сделано с любовью! ZS-13,Deep&Zai studio· 2026 🐑
+    Сделано с любовью и нейросетями · 2027 🐑
   </footer>
 
   <div class="toast" id="toast">Ссылка скопирована!</div>
